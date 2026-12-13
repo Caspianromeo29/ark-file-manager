@@ -18,6 +18,27 @@ No ads. No analytics. No internet permission.
 
 </div>
 
+## Screenshots
+
+<div align="center">
+
+<p>
+<img src="https://github.com/user-attachments/assets/4b6133a4-301e-4921-b277-02cdf8d2c8c5" width="180" alt="Ark File Manager screenshot 1">
+<img src="https://github.com/user-attachments/assets/a513cb66-4955-457b-8e6c-cad2d07d6e57" width="180" alt="Ark File Manager screenshot 2">
+<img src="https://github.com/user-attachments/assets/4bca4004-9dd9-4bd4-bc97-808e92dcc9fd" width="180" alt="Ark File Manager screenshot 3">
+<img src="https://github.com/user-attachments/assets/acfc0405-f347-4e11-b766-1b9183f29f39" width="180" alt="Ark File Manager screenshot 4">
+<img src="https://github.com/user-attachments/assets/7ad0222b-601e-490c-8dfe-3c85e82e02d6" width="180" alt="Ark File Manager screenshot 5">
+</p>
+<p>
+<img src="https://github.com/user-attachments/assets/3ce7a878-2ae4-418e-876e-3a4fb3346d30" width="180" alt="Ark File Manager screenshot 6">
+<img src="https://github.com/user-attachments/assets/c51af8a7-4603-4de2-a8a0-37e10dc885ce" width="180" alt="Ark File Manager screenshot 7">
+<img src="https://github.com/user-attachments/assets/5f2bed44-61e5-4ca3-849e-eeb3ff50675b" width="180" alt="Ark File Manager screenshot 8">
+<img src="https://github.com/user-attachments/assets/0ebf58b1-c40b-46af-8deb-fe5c9f48738e" width="180" alt="Ark File Manager screenshot 9">
+<img src="https://github.com/user-attachments/assets/134dec04-8540-4cbd-9881-221061f82f78" width="180" alt="Ark File Manager screenshot 10">
+</p>
+
+</div>
+
 ## Secret Vault
 
 A hidden, encrypted space for your private files.
