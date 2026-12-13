@@ -11,7 +11,7 @@ No ads. No analytics. No internet permission.
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0.0-7F52FF?logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-MVVM-7C5CFC)
-![Version](https://img.shields.io/badge/Version-1.1.0-00F0C8)
+![Version](https://img.shields.io/badge/Version-1.1.1-00F0C8)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
 </div>

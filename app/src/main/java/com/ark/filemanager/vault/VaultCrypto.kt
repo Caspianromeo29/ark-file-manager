@@ -6,7 +6,6 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.security.KeyStore
 import javax.crypto.Cipher
-import javax.crypto.CipherInputStream
 import javax.crypto.CipherOutputStream
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -68,8 +67,12 @@ object VaultCrypto {
         }
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), GCMParameterSpec(GCM_TAG_BITS, iv))
-        CipherInputStream(input, cipher).use { cis ->
-            cis.copyTo(output, bufferSize = 65_536)
+        val buffer = ByteArray(65_536)
+        while (true) {
+            val count = input.read(buffer)
+            if (count == -1) break
+            cipher.update(buffer, 0, count)?.let { output.write(it) }
         }
+        cipher.doFinal()?.let { output.write(it) }
     }
 }

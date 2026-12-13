@@ -2,6 +2,12 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.1]
+
+### Fixed
+- Viewing and exporting vault files is much faster
+- Exporting no longer overwrites a file with the same name in Downloads
+
 ## [1.1.0]
 
 ### Added

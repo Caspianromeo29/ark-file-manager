@@ -165,20 +165,41 @@ class VaultRepository(private val context: Context) {
 
     // ─── Export ───────────────────────────────────────────────────────────────
     // Decrypts vault file → writes to destinationDir → removes from vault
-    fun exportFile(item: VaultItem, destinationDir: File): Boolean = try {
-        destinationDir.mkdirs()
-        val dest = File(destinationDir, item.originalName)
-        item.encryptedFile.inputStream().use { input ->
-            dest.outputStream().use { output ->
-                VaultCrypto.decrypt(input, output)
+    fun exportFile(item: VaultItem, destinationDir: File): Boolean {
+        var partial: File? = null
+        return try {
+            destinationDir.mkdirs()
+            val dest = availableFile(destinationDir, item.originalName)
+            partial = dest
+            item.encryptedFile.inputStream().use { input ->
+                dest.outputStream().use { output ->
+                    VaultCrypto.decrypt(input, output)
+                }
             }
+            partial = null
+            item.encryptedFile.delete()
+            val meta = readMeta()
+            meta.remove(item.id)
+            writeMeta(meta)
+            true
+        } catch (_: Exception) {
+            partial?.delete()
+            false
         }
-        item.encryptedFile.delete()
-        val meta = readMeta()
-        meta.remove(item.id)
-        writeMeta(meta)
-        true
-    } catch (_: Exception) { false }
+    }
+
+    private fun availableFile(directory: File, name: String): File {
+        var candidate = File(directory, name)
+        val dot = name.lastIndexOf('.')
+        val stem = if (dot > 0) name.substring(0, dot) else name
+        val suffix = if (dot > 0) name.substring(dot) else ""
+        var index = 1
+        while (candidate.exists()) {
+            candidate = File(directory, "$stem ($index)$suffix")
+            index++
+        }
+        return candidate
+    }
 
     // ─── Delete ───────────────────────────────────────────────────────────────
     fun deleteFile(item: VaultItem): Boolean = try {
