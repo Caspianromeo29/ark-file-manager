@@ -25,11 +25,12 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
+      - uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ~/.android/debug.keystore
           key: ark-debug-keystore-v1
-      - run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+      - run: chmod +x gradlew && ./gradlew testDebugUnitTest assembleDebug assembleRelease --stacktrace
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ark-test-apk
@@ -46,6 +47,8 @@ jobs:
           cache: gradle
       - run: chmod +x gradlew && ./gradlew lintDebug
         continue-on-error: true
+      - if: always()
+        run: grep -A4 'Error:' app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt || true
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

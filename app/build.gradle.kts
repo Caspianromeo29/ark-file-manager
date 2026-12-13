@@ -78,5 +78,6 @@ dependencies {
     // DocumentFile — required for SAF access to Android/data and Android/obb
     implementation("androidx.documentfile:documentfile:1.0.1")
     debugImplementation(libs.androidx.ui.tooling)
+    testImplementation(libs.junit)
     implementation("androidx.biometric:biometric:1.2.0-alpha05")
 }

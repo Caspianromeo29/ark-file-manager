@@ -12,6 +12,7 @@ No ads. No analytics. No internet permission.
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-MVVM-7C5CFC)
 ![Version](https://img.shields.io/badge/Version-1.1.1-00F0C8)
+[![Build](https://github.com/Caspianromeo29/ark-file-manager/actions/workflows/build.yml/badge.svg)](https://github.com/Caspianromeo29/ark-file-manager/actions/workflows/build.yml)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
 [**Download**](https://github.com/Caspianromeo29/ark-file-manager/releases) · [**Secret Vault Guide**](docs/VAULT.md) · [**All Features**](docs/FEATURES.md)
@@ -101,12 +102,6 @@ Open the project in Android Studio and run the `app` configuration on a device o
 | `USE_BIOMETRIC` | Fingerprint unlock for the vault |
 | `VIBRATE` | Haptic feedback |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC` | Reserved for background file operations |
-
-## Known limitations
-
-- `Android/data` and `Android/obb` are not listed inside the app; it hands off to the system file manager.
-- Settings toggles for theme, dynamic colour, grid view, hidden files and haptics are not yet saved or applied.
-- The foreground file operation service is not yet connected to copy, move or delete.
 
 ## Documentation
 
