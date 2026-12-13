@@ -88,7 +88,7 @@ fun SearchScreen(
     onNavigateToFile: (String) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val results by derivedStateOf { viewModel.filteredResults }
+    val results = remember(uiState.results, uiState.activeFilter) { viewModel.filteredResults }
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
 

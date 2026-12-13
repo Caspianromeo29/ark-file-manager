@@ -1,5 +1,6 @@
 package com.ark.filemanager.service
 
+import android.annotation.SuppressLint
 import android.app.*
 import android.content.Intent
 import android.os.IBinder
@@ -36,6 +37,7 @@ class FileOperationService : Service() {
     }
 
     // ─── Update progress notification ─────────────────────────────────────────
+    @SuppressLint("NotificationPermission")
     fun updateProgress(fileName: String, current: Int, total: Int) {
         val notification = buildNotification(
             text = "Processing: $fileName",
@@ -46,6 +48,7 @@ class FileOperationService : Service() {
         manager.notify(NOTIFICATION_ID, notification)
     }
 
+    @SuppressLint("NotificationPermission")
     fun completeOperation(message: String = "Operation complete") {
         val notification = buildNotification(message, 0, 0, isDone = true)
         val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
