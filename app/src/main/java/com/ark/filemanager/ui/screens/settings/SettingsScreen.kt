@@ -151,7 +151,7 @@ fun SettingsScreen(onNavigateUp: () -> Unit) {
                     icon = Icons.Rounded.Info,
                     iconColor = ArkVioletLight,
                     title = "Version",
-                    value = "1.0.1"
+                    value = "1.1.0"
                 )
                 SettingsDivider()
                 SettingsInfoItem(

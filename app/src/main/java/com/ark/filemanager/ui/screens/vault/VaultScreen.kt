@@ -140,6 +140,7 @@ fun VaultScreen(
                     onImport     = { onNavigateToBrowseForImport() },
                     onExport     = { viewModel.showExportOptions(it) },
                     onDelete     = { viewModel.showDeleteConfirm(it) },
+                    onLoadImage  = viewModel::loadImage,
                     onNavigateUp = onNavigateUp
                 )
             }
@@ -544,8 +545,15 @@ private fun VaultUnlockedScreen(
     onImport    : () -> Unit,
     onExport    : (VaultItem) -> Unit,
     onDelete    : (VaultItem) -> Unit,
+    onLoadImage : suspend (VaultItem) -> android.graphics.Bitmap?,
     onNavigateUp: () -> Unit
 ) {
+    var viewing by remember { mutableStateOf<VaultItem?>(null) }
+
+    viewing?.let { item ->
+        VaultImageViewer(item = item, loadImage = onLoadImage, onDismiss = { viewing = null })
+    }
+
     Scaffold(
         containerColor = Dark1,
         topBar = {
@@ -609,6 +617,7 @@ private fun VaultUnlockedScreen(
                 items(files, key = { it.id }) { item ->
                     VaultFileRow(
                         item     = item,
+                        onView   = { viewing = item },
                         onExport = { onExport(item) },
                         onDelete = { onDelete(item) }
                     )
@@ -623,6 +632,7 @@ private fun VaultUnlockedScreen(
 @Composable
 private fun VaultFileRow(
     item    : VaultItem,
+    onView  : () -> Unit,
     onExport: () -> Unit,
     onDelete: () -> Unit
 ) {
@@ -634,7 +644,7 @@ private fun VaultFileRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .combinedClickable(onClick = {}, onLongClick = { showMenu = true })
+                .combinedClickable(onClick = { if (fileType == FileType.IMAGE) onView() }, onLongClick = { showMenu = true })
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment     = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)

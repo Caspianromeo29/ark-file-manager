@@ -2,6 +2,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.1.0]
+
+### Added
+- View photos inside the vault without exporting them
+
 ## [1.0.1]
 
 ### Fixed

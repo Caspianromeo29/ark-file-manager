@@ -1,14 +1,17 @@
 package com.ark.filemanager.ui.screens.vault
 
 import android.app.Application
+import android.graphics.Bitmap
 import android.os.Environment
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.ark.filemanager.vault.VaultImageDecoder
 import com.ark.filemanager.vault.VaultItem
 import com.ark.filemanager.vault.VaultRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 // ─── Vault State Machine ───────────────────────────────────────────────────────
 sealed class VaultState {
@@ -109,6 +112,10 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
                 it.copy(files = if (isOpen(it.state)) files else emptyList(), isLoading = false)
             }
         }
+    }
+
+    suspend fun loadImage(item: VaultItem): Bitmap? = withContext(Dispatchers.IO) {
+        if (isOpen(_uiState.value.state)) VaultImageDecoder.decode(item) else null
     }
 
     fun importFileFromUri(uri: android.net.Uri) {

@@ -43,6 +43,7 @@
 - A wrong PIN opens an empty vault
 - Locks when you leave it or the app goes to the background
 - Move files in from the list view using "Move to Vault"
+- Tap a photo to view it full screen with pinch to zoom, without exporting (up to 50 MB; screenshots blocked)
 - Restore to Downloads or delete permanently
 
 ## Settings
