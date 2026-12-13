@@ -1,0 +1,37 @@
+name: Publish test release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ark-debug-keystore-v1
+      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - run: |
+          APK="ark-file-manager-${GITHUB_REF_NAME}-test.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$APK"
+          gh release create "$GITHUB_REF_NAME" "$APK" --prerelease --verify-tag \
+            --title "Ark File Manager ${GITHUB_REF_NAME#v} (test build)" \
+            --notes "- View photos inside the vault without exporting
+          - Faster vault viewing and export
+          - Fixed data loss when pasting into the same folder
+          - Vault now locks when you leave it or switch apps
+          - Paste and export no longer overwrite files with the same name
+
+          Debug-signed test build. It installs separately from the signed Ark app."
+        env:
+          GH_TOKEN: ${{ github.token }}
