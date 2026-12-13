@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Deep dark background matching Dark1 -->
+    <item>
+        <color android:color="#0F0F1A" />
+    </item>
+    <!-- Centered Ark icon placeholder (replace with actual vector) -->
+    <item
+        android:gravity="center"
+        android:width="80dp"
+        android:height="80dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <gradient
+                android:startColor="#7C5CFC"
+                android:endColor="#5B3DD4"
+                android:angle="135" />
+        </shape>
+    </item>
+</layer-list>

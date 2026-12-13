@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="ark_vault_auth.xml" />
+    <exclude domain="sharedpref" path="ark_saf_prefs.xml" />
+    <exclude domain="file" path="vault" />
+    <exclude domain="file" path="vault_meta.json" />
+    <exclude domain="external" path="." />
+    <exclude domain="root" path="." />
+</full-backup-content>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme. All visual styling done in Compose. -->
+    <style name="Theme.ArkFileManager" parent="android:style/Theme.Material.Light.NoActionBar">
+        <!-- Transparent status bar & nav bar for edge-to-edge -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <!-- Dark splash until Compose renders -->
+        <item name="android:windowBackground">@color/ark_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!-- Prevent white flash on launch -->
+        <item name="android:windowIsTranslucent">false</item>
+    </style>
+
+    <!-- Splash screen theme - used before Compose takes over -->
+    <style name="Theme.ArkFileManager.Splash" parent="Theme.ArkFileManager">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+</resources>

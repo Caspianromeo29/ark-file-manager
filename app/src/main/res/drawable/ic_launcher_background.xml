@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ark File Manager — Launcher Icon Background
+    Deep dark space background with subtle violet tint at center.
+    108x108dp canvas (Android adaptive icon standard).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Base background — deep dark #0F0F1A -->
+    <path
+        android:pathData="M0,0 H108 V108 H0 Z"
+        android:fillColor="#0F0F1A"/>
+
+    <!-- Subtle violet radial centre tint for depth -->
+    <!-- Top-center quadrant warm glow -->
+    <path
+        android:pathData="M54,0 A60,60 0 1,1 53.9,0 Z"
+        android:fillColor="#1A0F2E"
+        android:fillAlpha="0.55"/>
+
+    <!-- Very faint violet tint overlay in center -->
+    <path
+        android:pathData="M54,54 A28,28 0 1,1 53.9,54 Z"
+        android:fillColor="#2A1060"
+        android:fillAlpha="0.30"/>
+
+</vector>

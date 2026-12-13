@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ark File Manager — Adaptive Launcher Icon (Android 8.0+ / API 26+)
+    This is the modern adaptive icon used on Pixel, Samsung, OnePlus, etc.
+    Android will apply its own shape mask (circle, squircle, teardrop…)
+    depending on the device launcher — our layers work in all cases.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background"/>
+    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <!--
+        monochrome is used for themed icons on Android 13+.
+        Shows a single-color silhouette of the Ark A mark.
+    -->
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
+</adaptive-icon>

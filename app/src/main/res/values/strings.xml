@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ark</string>
+    <string name="app_tagline">Your Files, Your Rules</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Your Files,\nYour Rules</string>
+    <string name="onboarding_welcome_desc">A beautiful, fast file manager built around privacy. No ads. No tracking. No nonsense.</string>
+    <string name="onboarding_permission_title">One Permission,\nFull Control</string>
+    <string name="onboarding_permission_desc">Ark needs access to your storage to manage your files. This stays only on your device.</string>
+    <string name="onboarding_done_title">You\'re Ready\nto Go!</string>
+    <string name="onboarding_done_desc">Ark is set up and ready. All your files are organized beautifully.</string>
+    <string name="btn_get_started">Get Started</string>
+    <string name="btn_grant_access">Grant Storage Access</string>
+    <string name="btn_open_ark">Open Ark</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_skip">Skip</string>
+
+    <!-- Permissions -->
+    <string name="permission_storage_title">Storage Permission Required</string>
+    <string name="permission_storage_msg">Ark needs storage access to browse and manage your files. No data is sent anywhere.</string>
+    <string name="permission_granted">Permission Granted ✓</string>
+    <string name="permission_settings_hint">You\'ll be taken to Android Settings — just toggle the switch</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Good day 👋</string>
+    <string name="home_storage_title">Internal Storage</string>
+    <string name="home_used_format">%1$s used</string>
+    <string name="home_free_format">%1$s free</string>
+    <string name="home_section_categories">Browse by Type</string>
+    <string name="home_section_quick">Quick Access</string>
+    <string name="home_section_recent">Recent Files</string>
+    <string name="home_no_recent">No recent files yet</string>
+
+    <!-- Browse -->
+    <string name="browse_internal">Internal Storage</string>
+    <string name="browse_empty">This folder is empty</string>
+    <string name="browse_error_read">Cannot read this folder</string>
+    <string name="browse_working">Working\u2026</string>
+    <string name="browse_create_folder">New Folder</string>
+    <string name="browse_folder_name_hint">Folder name</string>
+    <string name="browse_rename">Rename</string>
+    <string name="browse_new_name_hint">New name</string>
+    <string name="browse_delete_confirm">Are you sure you want to delete %1$d item(s)? This cannot be undone.</string>
+    <string name="browse_paste_items">Paste %1$d item(s)</string>
+
+    <!-- Sort -->
+    <string name="sort_by">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_size">Size</string>
+    <string name="sort_date">Date Modified</string>
+    <string name="sort_type">Type</string>
+    <string name="sort_order_asc">A → Z</string>
+    <string name="sort_order_desc">Z → A</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search files and folders\u2026</string>
+    <string name="search_results_format">%1$d result(s) for \"%2$s\"</string>
+    <string name="search_empty_title">No results for \"%1$s\"</string>
+    <string name="search_empty_subtitle">Try a different name or spelling</string>
+    <string name="search_tip">Type at least 2 characters to search</string>
+    <string name="search_recent">Recent Searches</string>
+
+    <!-- File Types -->
+    <string name="type_folder">Folder</string>
+    <string name="type_image">Images</string>
+    <string name="type_video">Videos</string>
+    <string name="type_audio">Audio</string>
+    <string name="type_document">Documents</string>
+    <string name="type_apk">APKs</string>
+    <string name="type_archive">Archives</string>
+    <string name="type_other">Other</string>
+
+    <!-- Actions -->
+    <string name="action_copy">Copy</string>
+    <string name="action_cut">Cut</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_share">Share</string>
+    <string name="action_select_all">Select All</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_create">Create</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_files">Files</string>
+    <string name="settings_section_permissions">Permissions</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_dark_theme">Dark Theme</string>
+    <string name="settings_dark_theme_sub">Use dark background everywhere</string>
+    <string name="settings_dynamic_color">Dynamic Color</string>
+    <string name="settings_dynamic_color_sub">Match app colors to your wallpaper (Android 12+)</string>
+    <string name="settings_grid_view">Grid View by Default</string>
+    <string name="settings_grid_view_sub">Show files as a grid instead of list</string>
+    <string name="settings_show_hidden">Show Hidden Files</string>
+    <string name="settings_show_hidden_sub">Show files and folders starting with a dot</string>
+    <string name="settings_haptic">Haptic Feedback</string>
+    <string name="settings_haptic_sub">Vibrate on selection and actions</string>
+    <string name="settings_storage_access">Storage Access</string>
+    <string name="settings_storage_granted">Full access granted ✓</string>
+    <string name="settings_storage_denied">Tap to grant access</string>
+    <string name="settings_app_permissions">App Permissions</string>
+    <string name="settings_app_permissions_sub">View all permissions in Android Settings</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_internet">Internet Permission</string>
+    <string name="settings_internet_value">Not used</string>
+    <string name="settings_data_collection">Data Collection</string>
+    <string name="settings_data_value">None</string>
+    <string name="settings_ads">Ads</string>
+    <string name="settings_ads_value">Never</string>
+    <string name="settings_open_source">Open Source</string>
+    <string name="settings_open_source_sub">View source code on GitHub</string>
+    <string name="settings_privacy_badge_title">Privacy Guaranteed</string>
+    <string name="settings_privacy_badge_sub">No ads · No tracking · No internet · No data collection</string>
+    <string name="settings_footer">Built with ❤️ for privacy</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">File Operations</string>
+    <string name="notif_channel_desc">Shows progress for file copy, move, and delete operations</string>
+    <string name="notif_working">Ark — Working</string>
+    <string name="notif_done">Done</string>
+    <string name="notif_processing">Processing: %1$s</string>
+    <string name="notif_preparing">Preparing\u2026</string>
+    <string name="notif_cancel">Cancel</string>
+
+    <!-- Errors -->
+    <string name="error_unknown">An unknown error occurred</string>
+    <string name="error_permission_denied">Permission denied</string>
+    <string name="error_file_exists">A file with that name already exists</string>
+    <string name="error_copy_failed">Copy failed</string>
+    <string name="error_move_failed">Move failed</string>
+    <string name="error_delete_failed">Delete failed</string>
+    <string name="error_rename_failed">Rename failed</string>
+    <string name="error_create_folder_failed">Could not create folder</string>
+</resources>

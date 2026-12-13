@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used by Android theme (non-Compose) only -->
+    <color name="ark_background">#0F0F1A</color>
+    <color name="ark_primary">#7C5CFC</color>
+    <color name="ark_surface">#141425</color>
+    <color name="ark_on_background">#F0EEFF</color>
+    <color name="ark_teal">#00F0C8</color>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ark File Manager — Monochrome / Themed Icon
+    Used by Android 13+ for "Themed Icons" (wallpaper-matching tint).
+    Must be a single-color path — Android tints it automatically.
+    108x108dp canvas, content in the 72x72dp safe zone.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Left diagonal of A -->
+    <path
+        android:pathData="M54,24 L30.5,80"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Right diagonal of A -->
+    <path
+        android:pathData="M54,24 L77.5,80"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Crossbar -->
+    <path
+        android:pathData="M38.5,58 L69.5,58"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Apex dot -->
+    <path
+        android:pathData="M54,21 A3,3 0 1,1 53.9,21 Z"
+        android:fillColor="@android:color/white"/>
+
+    <!-- Base file bars -->
+    <path
+        android:pathData="M32,85 L76,85"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="3.5"
+        android:strokeAlpha="0.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <path
+        android:pathData="M36,90.5 L72,90.5"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2.8"
+        android:strokeAlpha="0.35"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+</vector>

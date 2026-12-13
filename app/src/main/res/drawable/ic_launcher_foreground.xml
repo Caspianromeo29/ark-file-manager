@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ark File Manager — Launcher Icon Foreground
+    Safe zone: 72x72dp centered within this 108x108dp canvas.
+    All meaningful content lives between dp 18 and 90.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Ambient violet glow behind the A (soft ellipse) -->
+    <path
+        android:pathData="M54,28 A22,26 0 1,1 54,27.9 Z"
+        android:fillColor="#1A0A3A"
+        android:fillAlpha="0.6"/>
+
+    <!-- Left diagonal stroke of the A -->
+    <!-- From apex (54, 24) to bottom-left (30, 80) -->
+    <path
+        android:pathData="M54,24 L30.5,80"
+        android:strokeColor="#7C5CFC"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Right diagonal stroke of the A -->
+    <!-- From apex (54, 24) to bottom-right (77.5, 80) -->
+    <path
+        android:pathData="M54,24 L77.5,80"
+        android:strokeColor="#7C5CFC"
+        android:strokeWidth="7.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Teal crossbar -->
+    <!-- Positioned roughly 55% down the diagonals -->
+    <path
+        android:pathData="M38.5,58 L69.5,58"
+        android:strokeColor="#00F0C8"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Apex glow dot -->
+    <path
+        android:pathData="M54,21 A3,3 0 1,1 53.9,21 Z"
+        android:fillColor="#C0A8FF"/>
+
+    <!-- Stacked file bars at base — represent stacked documents -->
+    <!-- Bar 1 (wider) -->
+    <path
+        android:pathData="M32,85 L76,85"
+        android:strokeColor="#2C2C4A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+    <!-- Bar 2 (narrower) -->
+    <path
+        android:pathData="M36,90.5 L72,90.5"
+        android:strokeColor="#22223C"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"/>
+
+</vector>
