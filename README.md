@@ -43,7 +43,7 @@ See the full list in [docs/FEATURES.md](docs/FEATURES.md).
 ## Getting started
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Caspianromeo29/ark-file-manager.git
 cd ark-file-manager
 ./gradlew assembleDebug
 ```
