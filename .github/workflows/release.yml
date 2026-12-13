@@ -3,6 +3,7 @@ name: Signed release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -17,7 +18,9 @@ jobs:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - if: env.KEYSTORE_BASE64 == ''
-        run: echo "::notice::Signing secrets are not set, so no APK was built."
+        run: |
+          echo "::notice::Signing secrets are not set, so no APK was built."
+          [ "$GITHUB_REF_TYPE" = "tag" ]
       - if: env.KEYSTORE_BASE64 != ''
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - if: env.KEYSTORE_BASE64 != ''
@@ -39,6 +42,8 @@ jobs:
           "$TOOLS/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KEY_ALIAS" \
             --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out "$APK" aligned.apk
           rm "$RUNNER_TEMP/release.jks"
+          "$TOOLS/apksigner" verify "$APK"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then echo "::notice::Signing test passed. Nothing was published."; exit 0; fi
           sha256sum "$APK" > "$APK.sha256"
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
           gh release upload "$GITHUB_REF_NAME" "$APK" "$APK.sha256" --clobber
