@@ -37,12 +37,14 @@
 - Swipe between images, pinch to zoom, position counter and share
 
 ## Secret Vault
+See the [Secret Vault Guide](VAULT.md) for step-by-step instructions.
+
 - Hidden entry: tap the "Ark" title on Home five times
 - Six-digit PIN with optional fingerprint unlock
 - AES-256-GCM encryption with a key held in Android Keystore
 - A wrong PIN opens an empty vault
 - Locks when you leave it or the app goes to the background
-- Move files in from the list view using "Move to Vault"
+- Add files from inside the vault only: tap +, long-press a file, then "Move to Vault"
 - Tap a photo to view it full screen with pinch to zoom, without exporting (up to 50 MB; screenshots blocked)
 - Restore to Downloads or delete permanently
 

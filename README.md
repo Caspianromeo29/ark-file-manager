@@ -14,7 +14,29 @@ No ads. No analytics. No internet permission.
 ![Version](https://img.shields.io/badge/Version-1.1.1-00F0C8)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
+[**Download**](https://github.com/Caspianromeo29/ark-file-manager/releases) · [**Secret Vault Guide**](docs/VAULT.md) · [**All Features**](docs/FEATURES.md)
+
 </div>
+
+## Secret Vault
+
+A hidden, encrypted space for your private files.
+
+1. **Open:** tap the **Ark** title on Home **5 times**.
+2. **Add:** inside the vault tap **+**, long-press a file, then **Move to Vault**.
+3. **Stay private:** a wrong PIN shows an empty vault.
+
+[Read the full vault guide](docs/VAULT.md), including what happens if you uninstall.
+
+## Find your way
+
+| I want to | Do this |
+|---|---|
+| Copy or move files | Open **Browse**, long-press to select, then copy or cut |
+| Rename or share a file | Long-press it or tap **⋮** in list view |
+| Find a file | Open **Search** and type at least two letters |
+| See all photos, videos or documents | Tap a category on **Home** |
+| Hide a file | Use the [Secret Vault](docs/VAULT.md) |
 
 ## Highlights
 
@@ -69,6 +91,7 @@ Open the project in Android Studio and run the `app` configuration on a device o
 
 ## Documentation
 
+- [Secret Vault Guide](docs/VAULT.md)
 - [Features](docs/FEATURES.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Privacy Policy](PRIVACY.md)

@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| 1.0.x | Yes |
+| 1.1.x | Yes |
 
 ## Reporting a vulnerability
 
@@ -22,5 +22,6 @@ The vault has not been independently audited. Do not rely on it as the only copy
 
 - A six-digit PIN hashed with a single SHA-256 round can be brute-forced if the hash is extracted.
 - There is no limit on PIN attempts.
+- Files added while the decoy vault is open are stored in the real vault.
 - File names and sizes in the vault index are not encrypted.
 - The encryption key is tied to the device install: uninstalling the app or clearing its data destroys the vault.
