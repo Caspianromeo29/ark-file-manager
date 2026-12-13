@@ -325,7 +325,10 @@ class FileRepository(private val context: Context) {
         try {
             files.forEachIndexed { index, item ->
                 onProgress(FileOperationResult.Progress(index + 1, files.size, item.name))
-                val dest = File(destinationPath, item.name)
+                if (item.isDirectory && isInside(File(destinationPath), item.file)) {
+                    return@withContext FileOperationResult.Error("Cannot copy a folder into itself")
+                }
+                val dest = uniqueDestination(File(destinationPath), item.name, item.isDirectory)
                 if (item.isDirectory) copyDirectory(item.file, dest) else copyFile(item.file, dest)
             }
             FileOperationResult.Success
@@ -340,7 +343,12 @@ class FileRepository(private val context: Context) {
         try {
             files.forEachIndexed { index, item ->
                 onProgress(FileOperationResult.Progress(index + 1, files.size, item.name))
-                val dest = File(destinationPath, item.name)
+                val targetDir = File(destinationPath)
+                if (item.file.parentFile?.canonicalFile == targetDir.canonicalFile) return@forEachIndexed
+                if (item.isDirectory && isInside(targetDir, item.file)) {
+                    return@withContext FileOperationResult.Error("Cannot move a folder into itself")
+                }
+                val dest = uniqueDestination(targetDir, item.name, item.isDirectory)
                 if (!item.file.renameTo(dest)) {
                     if (item.isDirectory) copyDirectory(item.file, dest) else copyFile(item.file, dest)
                     deleteRecursive(item.file)
@@ -348,6 +356,25 @@ class FileRepository(private val context: Context) {
             }
             FileOperationResult.Success
         } catch (e: Exception) { FileOperationResult.Error(e.message ?: "Move failed", e) }
+    }
+
+    private fun uniqueDestination(directory: File, name: String, isDirectory: Boolean): File {
+        var candidate = File(directory, name)
+        val dot = if (isDirectory) -1 else name.lastIndexOf('.')
+        val stem = if (dot > 0) name.substring(0, dot) else name
+        val suffix = if (dot > 0) name.substring(dot) else ""
+        var index = 1
+        while (candidate.exists()) {
+            candidate = File(directory, "$stem ($index)$suffix")
+            index++
+        }
+        return candidate
+    }
+
+    private fun isInside(child: File, parent: File): Boolean {
+        val parentPath = parent.canonicalPath
+        val childPath = child.canonicalPath
+        return childPath == parentPath || childPath.startsWith(parentPath + File.separator)
     }
 
     private fun copyFile(source: File, destination: File) {

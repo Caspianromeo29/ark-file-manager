@@ -49,6 +49,15 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun lock() {
+        _uiState.value = VaultUiState(
+            state = if (repository.isVaultSetUp()) VaultState.Locked else VaultState.NotSetUp
+        )
+    }
+
+    private fun isOpen(state: VaultState): Boolean =
+        state is VaultState.Unlocked && !state.isDecoy
+
     // ─── Setup Flow ───────────────────────────────────────────────────────────
     fun startPinSetup() = _uiState.update { it.copy(state = VaultState.SetupPin) }
 
@@ -96,7 +105,9 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch(Dispatchers.IO) {
             _uiState.update { it.copy(isLoading = true) }
             val files = repository.listFiles()
-            _uiState.update { it.copy(files = files, isLoading = false) }
+            _uiState.update {
+                it.copy(files = if (isOpen(it.state)) files else emptyList(), isLoading = false)
+            }
         }
     }
 

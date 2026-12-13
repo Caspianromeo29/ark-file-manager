@@ -2,6 +2,15 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
+## [1.0.1]
+
+### Fixed
+- Pasting into the source folder no longer empties the file
+- Paste and move no longer overwrite files with the same name
+- A folder can no longer be copied or moved into itself
+- The vault now locks when you leave it or the app goes to the background
+- A wrong-PIN session can no longer reveal vault files after an import
+
 ## [1.0.0]
 
 ### Added

@@ -4,7 +4,11 @@ import androidx.activity.ComponentActivity
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -59,6 +63,22 @@ fun ArkNavHost(
 ) {
     val clipboardViewModel: ClipboardViewModel = viewModel()
     val vaultViewModel: com.ark.filemanager.ui.screens.vault.VaultViewModel = viewModel()
+
+    DisposableEffect(navController, activity) {
+        val destinationListener = NavController.OnDestinationChangedListener { controller, _, _ ->
+            val vaultInStack = runCatching { controller.getBackStackEntry(Screen.Vault.route) }.isSuccess
+            if (!vaultInStack) vaultViewModel.lock()
+        }
+        val lifecycleObserver = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) vaultViewModel.lock()
+        }
+        navController.addOnDestinationChangedListener(destinationListener)
+        activity.lifecycle.addObserver(lifecycleObserver)
+        onDispose {
+            navController.removeOnDestinationChangedListener(destinationListener)
+            activity.lifecycle.removeObserver(lifecycleObserver)
+        }
+    }
 
     NavHost(
         navController       = navController,

@@ -11,7 +11,7 @@ No ads. No analytics. No internet permission.
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0.0-7F52FF?logo=kotlin&logoColor=white)
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Architecture-MVVM-7C5CFC)
-![Version](https://img.shields.io/badge/Version-1.0.0-00F0C8)
+![Version](https://img.shields.io/badge/Version-1.0.1-00F0C8)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue)
 
 </div>
@@ -65,9 +65,6 @@ Open the project in Android Studio and run the `app` configuration on a device o
 
 - `Android/data` and `Android/obb` are not listed inside the app; it hands off to the system file manager.
 - Settings toggles for theme, dynamic colour, grid view, hidden files and haptics are not yet saved or applied.
-- Pasting a file into the folder it was copied from can empty the file.
-- Paste and move overwrite files with the same name without asking.
-- The vault does not re-lock when you leave it; it stays open until the app process ends.
 - The foreground file operation service is not yet connected to copy, move or delete.
 
 ## Documentation

@@ -18,6 +18,7 @@
 - Sort by name, size, date or type, ascending or descending
 - Multi-select and select all
 - Copy, cut and paste, with a clipboard that persists across folders
+- Keeps both files when names clash on paste, for example `photo (1).jpg`
 - Rename, delete (with confirmation), share and create folder
 - Opens other file types, including videos, in compatible apps
 - Empty and error states
@@ -40,6 +41,7 @@
 - Six-digit PIN with optional fingerprint unlock
 - AES-256-GCM encryption with a key held in Android Keystore
 - A wrong PIN opens an empty vault
+- Locks when you leave it or the app goes to the background
 - Move files in from the list view using "Move to Vault"
 - Restore to Downloads or delete permanently
 
